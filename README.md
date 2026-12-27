@@ -1,12 +1,14 @@
 # Pakistan Gas Load Shedding
 
+<img src="custom_components/pakistan_gas_schedule/brand/icon.png" width="128" alt="Pakistan Gas Load Shedding icon">
+
 Unofficial Home Assistant integration for SNGPL and SSGC domestic gas **scheduled** supply. No account or meter credentials required. This does not measure gas pressure or control appliances. Never use these estimates to automatically operate gas valves, burners or heaters.
 
 ## Installation
 
 Manual: copy `custom_components/pakistan_gas_schedule` into your Home Assistant configuration directory's `custom_components/` folder, restart, then Settings → Devices & services → Add integration → Pakistan Gas Load Shedding. Select the company and enter city and optional neighbourhood. Multiple locations are supported.
 
-HACS: add `https://github.com/yousaf465/Ha-Pakistan-gas-schedule` in HACS → Custom repositories → Integration, install and restart. The repository is public. HACS validation and live HA setup must still be tested before public release.
+HACS: add `https://github.com/yousaf465/Ha-Pakistan-gas-schedule` in HACS → Custom repositories → Integration, install and restart. The repository is public. Live Home Assistant runtime testing remains pending.
 
 ## Initial data (28 December 2026)
 
@@ -28,4 +30,6 @@ To override locally, enter e.g. `06:00-09:00,12:00-14:00,18:00-21:00`. Overnight
 
 ## Development status
 
-Version 0.1.0, initial source package. Python schedule unit tests and syntax compilation are provided; Home Assistant 2026.11+ is the intended target, not runtime-tested. GitHub Actions runs tests, hassfest and HACS validation after publication. HACS default catalogue inclusion has not been requested. Unofficial, not affiliated with either gas company.
+Version 0.1.1, initial source package. Python schedule unit tests and syntax compilation are provided; Home Assistant 2026.11+ is the intended target, not runtime-tested. GitHub Actions runs tests, hassfest and HACS validation after publication. HACS default catalogue inclusion is pending. Unofficial, not affiliated with either gas company.
+
+License: Apache-2.0.

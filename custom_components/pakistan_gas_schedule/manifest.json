@@ -1,12 +1,20 @@
 {
   "domain": "pakistan_gas_schedule",
   "name": "Pakistan Gas Load Shedding",
-  "codeowners": ["@yousaf465"],
+  "codeowners": [
+    "@yousaf465"
+  ],
   "config_flow": true,
-  "dependencies": ["persistent_notification"],
-  "documentation": "https://github.com/yousaf465/ha-pakistan-gas-schedule",
+  "dependencies": [
+    "persistent_notification"
+  ],
+  "documentation": "https://github.com/yousaf465/Ha-Pakistan-gas-schedule",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.1.1",
+  "categories": [
+    "energy"
+  ],
+  "issue_tracker": "https://github.com/yousaf465/Ha-Pakistan-gas-schedule/issues"
 }
