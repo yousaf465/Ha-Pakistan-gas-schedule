@@ -1,0 +1,31 @@
+# Pakistan Gas Load Shedding
+
+Unofficial Home Assistant integration for SNGPL and SSGC domestic gas **scheduled** supply. No account or meter credentials required. This does not measure gas pressure or control appliances. Never use these estimates to automatically operate gas valves, burners or heaters.
+
+## Installation
+
+Manual: copy `custom_components/pakistan_gas_schedule` into your Home Assistant configuration directory's `custom_components/` folder, restart, then Settings → Devices & services → Add integration → Pakistan Gas Load Shedding. Select the company and enter city and optional neighbourhood. Multiple locations are supported.
+
+HACS: add `https://github.com/yousaf465/Ha-Pakistan-gas-schedule` in HACS → Custom repositories → Integration, install and restart. The repository is public. HACS validation and live HA setup must still be tested before public release.
+
+## Initial data (28 December 2026)
+
+SNGPL (Punjab, KP, Islamabad, AJK) and SSGC (Sindh, Balochistan): 06:30–09:00, 12:00–14:30, 18:00–21:00, eight scheduled hours daily. Pakistan Standard Time (Asia/Karachi), regardless of HA timezone. Start inclusive/end exclusive.
+
+Sources: [SNGPL corporate briefing, page 15](https://www.sngpl.com.pk/download/FinalSNGPLCorporateBriefing2026.pdf); [SSGC announcement reported by Express Tribune](https://tribune.com.pk/story/2638606/ssgc-announces-winter-gas-supply-timings-for-consumers). Initial effective date 4 November 2026. March 1, 2027 is a review reminder, not official expiry. City and area are labels, not verified street-level schedules. If an area differs, use the manual override in Configure. The same provider-wide default is used across its region.
+
+## Entities
+
+Each location has its own device, with scheduled gas supply binary sensor, next scheduled supply and closure timestamps, daily supply hours, supply windows, source, effective date, last check, last validated feed update, website and feed status, review and update problem binary sensors, and a supply calendar. HA generates entity IDs from device and entity names. Schedule state is recomputed approximately every minute.
+
+## Online checks and fallback
+
+Once every 24 hours including failed checks, the integration attempts to inspect links on the utility homepage for schedule-related notices. Changed matching links after the first baseline raise a persistent review notification; it does **not** interpret arbitrary articles, PDFs or social images, discover all notices, or detect changed content at the same URL. HTTP redirects are not followed. A homepage with no matching links is reported as such, not proof that timings are unchanged. The official site may be inaccessible.
+
+Optional reviewed JSON feed: configure a trusted HTTPS URL in integration options. Use `https://raw.githubusercontent.com/yousaf465/Ha-Pakistan-gas-schedule/main/data/schedule_updates.json` for this repository’s reviewed feed. It is a maintainer-reviewed feed, not an official utility API. The bundled sample contains the initial record for each provider. Maintainers must verify official notices, increase revision, preserve the applicable current record until replacement takes effect, and update source and effective/review dates. Schema 1 requires provider, integer revision, effective_date, review_date, windows, source. New active records are adopted on a successful daily check; future records are not applied early; stale and conflicting records are rejected. There is no guarantee that a feed will be maintained. Local storage preserves validated data and last attempted check across restarts. No remote code execution. If the internet fails, the last accepted record remains active, or the bundled default if none. A persistent notification and diagnostic entities identify failures. Changes to notice links and review dates require human review; review pending is intentionally sticky until the entry is removed or a manual override is applied.
+
+To override locally, enter e.g. `06:00-09:00,12:00-14:00,18:00-21:00`. Overnight intervals supported, `all` for 24-hour supply, `none` for no scheduled supply. Empty field returns to automatic/bundled data. Manual override pauses remote checks. Disabling automatic checks keeps the stored schedule. No street-level API was verified.
+
+## Development status
+
+Version 0.1.0, initial source package. Python schedule unit tests and syntax compilation are provided; Home Assistant 2026.11+ is the intended target, not runtime-tested. GitHub Actions runs tests, hassfest and HACS validation after publication. HACS default catalogue inclusion has not been requested. Unofficial, not affiliated with either gas company.
