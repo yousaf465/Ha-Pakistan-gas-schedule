@@ -1,0 +1,44 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pakistan gas schedule",
+        "description": "Select the provider and enter your city and area. Provider-wide timings are used unless you enter a local override. Manual schedule example: 06:30-09:00,12:00-14:30,18:00-21:00.",
+        "data": {
+          "provider": "Gas provider",
+          "city": "City",
+          "area": "Area / neighbourhood (optional)",
+          "automatic": "Check online once per day",
+          "feed_url": "Reviewed schedule JSON feed URL (optional)",
+          "manual_windows": "Manual supply windows (optional)"
+        }
+      }
+    },
+    "error": {
+      "required": "Enter a city.",
+      "invalid_url": "Enter an HTTPS URL.",
+      "invalid_windows": "Use HH:MM-HH:MM intervals separated by commas, or all / none. Overlapping intervals are not allowed."
+    },
+    "abort": {
+      "already_configured": "This location is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Gas schedule options",
+        "description": "Leave manual supply windows empty to use published data. A reviewed HTTPS JSON feed can automatically update timings.",
+        "data": {
+          "automatic": "Check online once per day",
+          "feed_url": "Reviewed schedule JSON feed URL (optional)",
+          "manual_windows": "Manual supply windows (optional)"
+        }
+      }
+    },
+    "error": {
+      "required": "Enter a city.",
+      "invalid_url": "Enter an HTTPS URL.",
+      "invalid_windows": "Use HH:MM-HH:MM intervals separated by commas, or all / none. Overlapping intervals are not allowed."
+    }
+  }
+}

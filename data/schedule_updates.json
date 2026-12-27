@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "provider": "sngpl",
+      "revision": 1,
+      "effective_date": "2026-11-04",
+      "review_date": "2027-03-01",
+      "windows": "06:30-09:00,12:00-14:30,18:00-21:00",
+      "source": "https://www.sngpl.com.pk/download/FinalSNGPLCorporateBriefing2026.pdf"
+    },
+    {
+      "provider": "ssgc",
+      "revision": 1,
+      "effective_date": "2026-11-04",
+      "review_date": "2027-03-01",
+      "windows": "06:30-09:00,12:00-14:30,18:00-21:00",
+      "source": "https://tribune.com.pk/story/2638606/ssgc-announces-winter-gas-supply-timings-for-consumers"
+    }
+  ]
+}
