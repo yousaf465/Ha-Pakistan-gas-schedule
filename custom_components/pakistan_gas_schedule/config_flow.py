@@ -12,8 +12,8 @@ def schema(data, options=False):
         fields[vol.Required('city', default=data.get('city','Lahore'))] = str
         fields[vol.Optional('area', default=data.get('area',''))] = str
     fields[vol.Required('automatic', default=data.get('automatic',True))] = bool
-    fields[vol.Optional('feed_url', default=data.get('feed_url',''))] = str
-    fields[vol.Optional('manual_windows', default=data.get('manual_windows',''))] = str
+    for key in ('feed_url', 'manual_windows'):
+        fields[vol.Optional(key, description={'suggested_value': data.get(key, '')})] = str
     return vol.Schema(fields)
 
 
@@ -37,6 +37,9 @@ class GasConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input=None):
         err = {}
         if user_input is not None:
+            # An empty optional field is omitted by the frontend. Explicit
+            # blanks override values stored during initial configuration.
+            user_input = {'feed_url': '', 'manual_windows': '', **user_input}
             err = errors(user_input)
             if not err:
                 provider, city, area = (user_input[k].strip() for k in ('provider','city','area'))
@@ -55,6 +58,9 @@ class GasOptionsFlow(config_entries.OptionsFlow):
     async def async_step_init(self, user_input=None):
         err = {}
         if user_input is not None:
+            # An empty optional field is omitted by the frontend. Explicit
+            # blanks override values stored during initial configuration.
+            user_input = {'feed_url': '', 'manual_windows': '', **user_input}
             err = errors(user_input)
             if not err:
                 return self.async_create_entry(title='', data=user_input)
