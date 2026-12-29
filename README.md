@@ -8,7 +8,7 @@ Unofficial Home Assistant integration for SNGPL and SSGC domestic gas **schedule
 
 Manual: copy `custom_components/pakistan_gas_schedule` into your Home Assistant configuration directory's `custom_components/` folder, restart, then Settings → Devices & services → Add integration → Pakistan Gas Load Shedding. Select the company and enter city and optional neighbourhood. Multiple locations are supported.
 
-HACS: add `https://github.com/yousaf465/Ha-Pakistan-gas-schedule` in HACS → Custom repositories → Integration, install and restart. The repository is public. Live Home Assistant runtime testing remains pending.
+HACS: add `https://github.com/yousaf465/Ha-Pakistan-gas-schedule` in HACS → Custom repositories → Integration, install and restart. To change a schedule, open Configure. Clear manual windows to resume the bundled or cached schedule. Clear the feed URL to stop feed downloads. Save to apply either change.
 
 ## Initial data (28 December 2026)
 
@@ -30,6 +30,6 @@ To override locally, enter e.g. `06:00-09:00,12:00-14:00,18:00-21:00`. Overnight
 
 ## Development status
 
-Version 0.1.1, initial source package. Python schedule unit tests and syntax compilation are provided; Home Assistant 2026.11+ is the intended target, not runtime-tested. GitHub Actions runs tests, hassfest and HACS validation after publication. HACS default catalogue inclusion is pending. Unofficial, not affiliated with either gas company.
+Version 0.1.2. [Home Assistant Core 2026.11.0 runtime tests](https://github.com/yousaf465/Ha-Pakistan-gas-schedule/actions/runs/52507376038/job/162444210437) passed for SNGPL and SSGC. The tests load each integration entry, change and clear both optional fields using Home Assistant’s flow managers, verify sensor states, reload and unload. Network checks are disabled in these tests. Browser interaction and live utility websites are outside their scope. GitHub Actions also runs schedule unit tests, Hassfest and HACS validation. Unofficial, unaffiliated with either gas company.
 
 License: Apache-2.0.
