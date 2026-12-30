@@ -6,9 +6,18 @@ Unofficial Home Assistant integration for SNGPL and SSGC domestic gas **schedule
 
 ## Installation
 
-Manual: copy `custom_components/pakistan_gas_schedule` into your Home Assistant configuration directory's `custom_components/` folder, restart, then Settings → Devices & services → Add integration → Pakistan Gas Load Shedding. Select the company and enter city and optional neighbourhood. Multiple locations are supported.
+1. Open **Marketplace** in Home Assistant and search for **Pakistan Gas Load Shedding**.
+2. Install the integration and restart Home Assistant.
+3. Go to **Settings → Devices & services → Add integration** and select **Pakistan Gas Load Shedding**.
+4. Choose **SNGPL** or **SSGC**, enter your city and optionally your neighbourhood, then submit. Repeat steps 3 and 4 for each additional location.
 
-HACS: add `https://github.com/yousaf465/Ha-Pakistan-gas-schedule` in HACS → Custom repositories → Integration, install and restart. To change a schedule, open Configure. Clear manual windows to resume the bundled or cached schedule. Clear the feed URL to stop feed downloads. Save to apply either change.
+### Manual installation
+
+If you prefer to install manually, copy the `custom_components/pakistan_gas_schedule` folder into your Home Assistant configuration directory’s `custom_components/` folder. Restart Home Assistant and follow steps 3 and 4 above.
+
+## Schedule options
+
+Open **Configure** for the location you want to change. Clear **Manual supply windows** to resume the bundled or cached schedule. Clear the **Reviewed schedule JSON feed URL** to stop feed downloads. Save to apply your changes.
 
 ## Initial data (28 December 2026)
 
